@@ -1,0 +1,21 @@
+{
+  "p1_effectifs_par_classe": [
+    { "$group": { "_id": "$label", "n": { "$sum": 1 },
+                  "pc1_moy": { "$avg": { "$arrayElemAt": ["$features", 0] } } } },
+    { "$sort": { "n": -1 } }
+  ],
+  "p2_norme_classes_filtrees": [
+    { "$match": { "label": { "$in": ["CLASSE_1", "CLASSE_2"] } } },
+    { "$addFields": { "norme": { "$sqrt": { "$reduce": {
+        "input": "$features", "initialValue": 0,
+        "in": { "$add": ["$$value", { "$multiply": ["$$this", "$$this"] }] } } } } } },
+    { "$group": { "_id": "$label", "norme_moy": { "$avg": "$norme" } } }
+  ],
+  "p3_jointure_classes": [
+    { "$group": { "_id": "$label", "n": { "$sum": 1 } } },
+    { "$lookup": { "from": "classes", "localField": "_id", "foreignField": "label", "as": "info" } },
+    { "$unwind": "$info" },
+    { "$project": { "_id": 0, "label": "$_id", "n": 1,
+                    "famille": "$info.famille", "calories": "$info.calories_100g" } }
+  ]
+}

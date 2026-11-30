@@ -1,0 +1,16 @@
+# Données et sorties volumineuses
+data/
+*.zip
+*.parquet
+features*/
+out/
+import_data.sql
+# Secrets
+.env
+kaggle.json
+*.pem
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.venv/

@@ -1,0 +1,10 @@
+pyspark==3.5.3
+pyarrow
+tensorflow
+pillow
+numpy
+pandas
+pymongo[srv]
+scikit-learn
+matplotlib
+kaggle

@@ -1,4 +1,4 @@
-pyspark==3.5.3
+pyspark==3.5.8
 pyarrow
 tensorflow
 pillow
